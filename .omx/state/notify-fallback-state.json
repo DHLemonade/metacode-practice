@@ -1,0 +1,9 @@
+{
+  "pid": 35663,
+  "started_at": "2026-02-23T05:24:28.363Z",
+  "cwd": "/Users/2502-n1001/projects/metacode-pratice",
+  "notify_script": "/Users/2502-n1001/.nvm/versions/node/v20.19.5/lib/node_modules/oh-my-codex/scripts/notify-hook.js",
+  "poll_ms": 700,
+  "tracked_files": 2,
+  "seen_turns": 2
+}
