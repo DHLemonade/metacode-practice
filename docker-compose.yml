@@ -1,0 +1,49 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+  backend:
+    build:
+      context: .
+    container_name: metacode-practice-api
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    environment:
+      APP_NAME: metacode-practice
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-llama3.2:3b}"
+      INFER_TIMEOUT_MS: 120000
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_OPENAI_API: "true"
+      ENABLE_PERSISTENT_CONFIG: "false"
+      OPENAI_API_BASE_URL: "http://backend:8000/v1"
+      OPENAI_API_KEY: "dummy-key"
+      OPENAI_API_BASE_URLS: "http://backend:8000/v1"
+      OPENAI_API_KEYS: "dummy-key"
+    ports:
+      - "3330:8080"
+    volumes:
+      - open-webui-data:/app/backend/data
+
+volumes:
+  ollama-data:
+  open-webui-data:
